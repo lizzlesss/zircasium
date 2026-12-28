@@ -8,7 +8,6 @@ dnf install -y --allowerasing \
     openssl3-devel \
     openssl3-libs
 
-cat /usr/share/dnf5/repos.d/terra.repo
 #echo "priority=1" | tee -a /usr/share/dnf5/repos.d/terra.repo
 
 # packages
