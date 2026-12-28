@@ -13,5 +13,11 @@ dnf install -y --allowerasing \
 # packages
 dnf -y install \
     android-tools \
+    gamescope \
     intel-lpmd \
-    https://github.com/nbfc-linux/nbfc-linux/releases/download/0.5.4/fedora-44-nbfc-linux-0.5.4-1.x86_64.rpm
+    https://github.com/nbfc-linux/nbfc-linux/releases/download/0.5.4/fedora-44-nbfc-linux-0.5.4-1.x86_64.rpm \
+    mangohud \
+    scx-scheds-nightly \
+    scx-tools \
+    steam \
+    waydroid
