@@ -8,6 +8,8 @@ dnf install -y --allowerasing \
     openssl3-devel \
     openssl3-libs
 
+echo "priority=1" | tee -a /usr/share/dnf5/repos.d/terra.repo
+
 # packages
 dnf -y install \
     android-tools \
