@@ -5,6 +5,9 @@ set -eoux pipefail
 dnf -y remove \
     niri
 
+dnf config-manager enable \
+    terra
+
 # some bullshit to get nbfc working past 44
 dnf install -y --allowerasing \
     lua5.4-libs \
