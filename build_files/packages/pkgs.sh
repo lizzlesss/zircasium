@@ -2,6 +2,9 @@
 
 set -eoux pipefail
 
+dnf -y remove \
+    niri
+
 # some bullshit to get nbfc working past 44
 dnf install -y --allowerasing \
     lua5.4-libs \
@@ -21,3 +24,29 @@ dnf -y install \
     scx-tools \
     steam \
     waydroid
+
+# copr
+dnf copr enable -y yalter/niri-git
+dnf copr enable -y duxlabs/dms-git
+dnf copr enable -y duxlabs/dux-repo 
+
+echo "priority=1" | tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:yalter:niri-git.repo
+echo "priority=1" | tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:duxlabs:dms-git.repo
+echo "priority=1" | tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:duxlabs:dux-repo.repo
+
+dnf install -y \
+    --enablerepo="copr:copr.fedorainfracloud.org:yalter:niri-git" \
+    --allowerasing \
+    --setopt install_weak_deps=false \
+    niri \
+    swaybg
+
+dnf upgrade -y \
+    --enablerepo="copr:copr.fedorainfracloud.org:duxlabs:dms-git" \
+    --allowerasing \
+    dms
+
+dnf install -y \
+    --enablerepo="copr:copr.fedorainfracloud.org:duxlabs:dux-repo" \
+    --allowerasing \
+    dux-greeter-git
